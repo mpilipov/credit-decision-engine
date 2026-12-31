@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17
+    container_name: credit-decision-db
+    environment:
+      POSTGRES_DB: credit_decision
+      POSTGRES_USER: credit
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-credit_local}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U credit -d credit_decision" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  db_data:
+
